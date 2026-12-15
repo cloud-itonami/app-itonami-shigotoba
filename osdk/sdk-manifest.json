@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shigotoba-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShigotoba",
+  "ontologySha256": "031a5ac04c6493bb1af813102e7b5f8bb9f242242fcf3d93ee0c079bb7396fd3",
+  "ontologyMetadataSha256": "15a6f7a13889bca783e0526d6391c6575843c462bc5f01164578e4ff1b9bb6ea",
+  "sdkTreeSha256": "c1fb20310d299366584d173150e512269881f357aafbd996844786b2d0c69482",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1712933646ba84a7ef4d1d2643be47df3b1013d0d4d52985221b78ce6ea668c6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c1d05d7d16a597f5d1c1b7c6b571c0763df5f618d803300a7d5363de77b1c0d5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c4b2331795f27633341787e42708e806432e6c073a589917037a2f0b8945a4ff"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestJobListing.ts",
+      "sha256": "a43663b695a7a7be07b9b6597c334f2846168681dd47ebc592af84db99655ff2"
+    },
+    {
+      "path": "sdk/ontology/actions/recomputeMarketInsight.ts",
+      "sha256": "ea96940394d4de57ddbe7fdf1765a072ad7d22aa22cd7fd9e5d74c8eb202118b"
+    },
+    {
+      "path": "sdk/ontology/actions/submitApplication.ts",
+      "sha256": "e37a03bb35dd8759d6ec5b19491a0277d8a02e59fcf5544e9e0a2902f59a8d5b"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleDataSourceFeed.ts",
+      "sha256": "67d97ea23582c986885f9b742ecfbb73c068c9f7d381ed6b337a535f10c7adc1"
+    },
+    {
+      "path": "sdk/ontology/actions/updateApplicationStatus.ts",
+      "sha256": "3f5286c1a9ad51b6426ffca2e2113fa590451b18b98914aa903dc73ccc29243e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "337241c29d5a15cafc7239617f95099518d0c4a83416e2c1d63e666c8879b2ae"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "df5e3885f65491c098f195570b8a9d584e5d5e83254a941c80302a44f70ef72f"
+    },
+    {
+      "path": "sdk/ontology/objects/CandidateApplication.ts",
+      "sha256": "20eea64ebbadc7576044e06517fbe87d3908afa23f1af0abfcc26e1aa1b7a3f1"
+    },
+    {
+      "path": "sdk/ontology/objects/DataSourceFeed.ts",
+      "sha256": "5da57c2640f1c6b4bb87df122728e81c7f67c48420ea7b0851a21d6121cff6a0"
+    },
+    {
+      "path": "sdk/ontology/objects/JobListing.ts",
+      "sha256": "1f423fed7641e991e129b321714382d9cf0b2a75de22ae6ea62fd155249e1a32"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketInsight.ts",
+      "sha256": "7a0df72d75d213dc21567b90250d7a79a16c3b9c89b526eb6417861ce10199ef"
+    },
+    {
+      "path": "sdk/ontology/objects/SkillTaxonomy.ts",
+      "sha256": "b1d753b37a33aa309da9d608933df4490f4970901d2ac4572d7ea1e72796eade"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
