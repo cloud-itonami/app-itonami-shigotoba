@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SkillTaxonomy } from './SkillTaxonomy.js';
 import type { CandidateApplication } from './CandidateApplication.js';
 import type { DataSourceFeed } from './DataSourceFeed.js';
+import type { SkillTaxonomy } from './SkillTaxonomy.js';
 import type { MarketInsight } from './MarketInsight.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +22,7 @@ import type {
 
 export namespace JobListing {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'companyName'
     | 'countryCode'
     | 'createdAt'
@@ -28,20 +31,30 @@ export namespace JobListing {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'minSalaryUsd'
+    | 'ontologyVerificationState'
     | 'remoteCategory'
-    | 'salaryMinUsd'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analyzedByInsight: $SingleLinkAccessor<MarketInsight>;
-    readonly skills: SkillTaxonomy.ObjectSet;
+    readonly applications: CandidateApplication.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly insight: $SingleLinkAccessor<MarketInsight>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly requiredSkills: SkillTaxonomy.ObjectSet;
     readonly sourceFeed: $SingleLinkAccessor<DataSourceFeed>;
-    readonly targetListing: $SingleLinkAccessor<CandidateApplication>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +106,27 @@ export namespace JobListing {
     /**
      *   property status: active
      *
+     *   display name: 'MinSalaryUsd'
+     */
+    readonly minSalaryUsd: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RemoteCategory'
      */
     readonly remoteCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SalaryMinUsd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly salaryMinUsd: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,8 +175,8 @@ export interface JobListing extends $ObjectTypeDefinition {
     strictProps: JobListing.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JobListing';
-    description: 'A single job posting aggregated from a public job-board API such as remotive, arbeitnow, or remoteok.';
-    displayName: '求人';
+    description: 'A single job posting ingested from a public catalogue API such as remotive, arbeitnow, or remoteok.';
+    displayName: 'Job Listing';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,21 +184,29 @@ export interface JobListing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analyzedByInsight: $ObjectMetadata.Link<MarketInsight, false>;
-      skills: $ObjectMetadata.Link<SkillTaxonomy, true>;
+      applications: $ObjectMetadata.Link<CandidateApplication, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      insight: $ObjectMetadata.Link<MarketInsight, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      requiredSkills: $ObjectMetadata.Link<SkillTaxonomy, true>;
       sourceFeed: $ObjectMetadata.Link<DataSourceFeed, false>;
-      targetListing: $ObjectMetadata.Link<CandidateApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +258,27 @@ export interface JobListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'MinSalaryUsd'
+       */
+      minSalaryUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RemoteCategory'
        */
       remoteCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SalaryMinUsd'
+       *   display name: 'RepositoryAnchorId'
        */
-      salaryMinUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

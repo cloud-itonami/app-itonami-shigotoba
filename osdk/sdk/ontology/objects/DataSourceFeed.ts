@@ -17,6 +17,7 @@ import type {
 
 export namespace DataSourceFeed {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'endpointUrl'
@@ -24,9 +25,11 @@ export namespace DataSourceFeed {
     | 'executionMode'
     | 'feedName'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'lastSuccessfulSync'
-    | 'pollIntervalSeconds'
+    | 'isActive'
+    | 'lastSyncAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'syncIntervalMinutes'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +38,12 @@ export namespace DataSourceFeed {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace DataSourceFeed {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'IsActive'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSuccessfulSync'
+     *   display name: 'LastSyncAt'
      */
-    readonly lastSuccessfulSync: $PropType['timestamp'] | undefined;
+    readonly lastSyncAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PollIntervalSeconds'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pollIntervalSeconds: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncIntervalMinutes'
+     */
+    readonly syncIntervalMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface DataSourceFeed extends $ObjectTypeDefinition {
     strictProps: DataSourceFeed.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DataSourceFeed';
-    description: 'A configured upstream job-board API feed that periodically ingests new listings into the catalogue.';
-    displayName: 'データソースフィード';
+    description: 'A configured upstream catalogue feed (remotive, arbeitnow, remoteok) that periodically ingests job listings.';
+    displayName: 'Data Source Feed';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +167,10 @@ export interface DataSourceFeed extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ingestedListings: $ObjectMetadata.Link<JobListing, true>;
@@ -158,6 +179,12 @@ export interface DataSourceFeed extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface DataSourceFeed extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'IsActive'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSuccessfulSync'
+       *   display name: 'LastSyncAt'
        */
-      lastSuccessfulSync: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSyncAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PollIntervalSeconds'
+       *   display name: 'OntologyVerificationState'
        */
-      pollIntervalSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncIntervalMinutes'
+       */
+      syncIntervalMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

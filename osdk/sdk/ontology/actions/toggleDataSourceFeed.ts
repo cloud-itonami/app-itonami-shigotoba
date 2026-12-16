@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleDataSourceFeed {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,22 +59,34 @@ export namespace toggleDataSourceFeed {
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastSuccessfulSync: {
-      displayName: 'LastSuccessfulSync';
+    lastSyncAt: {
+      displayName: 'LastSyncAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    pollIntervalSeconds: {
-      displayName: 'PollIntervalSeconds';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncIntervalMinutes: {
+      displayName: 'SyncIntervalMinutes';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -86,9 +104,11 @@ export namespace toggleDataSourceFeed {
   };
 
   /**
-   * Enables or disables a data-source feed to control upstream ingestion.
+   * Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +123,15 @@ export namespace toggleDataSourceFeed {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastSuccessfulSync?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSyncAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly pollIntervalSeconds: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncIntervalMinutes?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace toggleDataSourceFeed {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables or disables a data-source feed to control upstream ingestion.
+     * Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleDataSourceFeed.Params,
@@ -132,12 +156,13 @@ export namespace toggleDataSourceFeed {
 }
 
 /**
- * Enables or disables a data-source feed to control upstream ingestion.
+ * Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} endpointUrl
@@ -145,17 +170,19 @@ export namespace toggleDataSourceFeed {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} feedName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSuccessfulSync]
- * @param {ActionParam.PrimitiveType<"integer">} pollIntervalSeconds
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [syncIntervalMinutes]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface toggleDataSourceFeed extends ActionDefinition<toggleDataSourceFeed.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleDataSourceFeed';
-    description: 'Enables or disables a data-source feed to control upstream ingestion.';
-    displayName: 'フィード有効/無効切替';
+    description: 'Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source.';
+    displayName: 'Toggle Data Source Feed';
     modifiedEntities: {
       DataSourceFeed: {
         created: true;

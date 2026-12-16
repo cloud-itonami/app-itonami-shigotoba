@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestJobListing {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     companyName: {
       displayName: 'CompanyName';
       multiplicity: false;
@@ -59,17 +65,29 @@ export namespace ingestJobListing {
       nullable: false;
       type: 'string';
     };
+    minSalaryUsd: {
+      displayName: 'MinSalaryUsd';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     remoteCategory: {
       displayName: 'RemoteCategory';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    salaryMinUsd: {
-      displayName: 'SalaryMinUsd';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     title: {
       displayName: 'Title';
@@ -92,9 +110,11 @@ export namespace ingestJobListing {
   };
 
   /**
-   * Creates or upserts a job listing record from an upstream data-source feed payload.
+   * Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly companyName: ActionParam.PrimitiveType<'string'>;
 
     readonly countryCode: ActionParam.PrimitiveType<'string'>;
@@ -111,9 +131,13 @@ export namespace ingestJobListing {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly minSalaryUsd?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly remoteCategory?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly salaryMinUsd?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace ingestJobListing {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or upserts a job listing record from an upstream data-source feed payload.
+     * Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestJobListing.Params,
@@ -140,12 +164,13 @@ export namespace ingestJobListing {
 }
 
 /**
- * Creates or upserts a job listing record from an upstream data-source feed payload.
+ * Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} companyName
  * @param {ActionParam.PrimitiveType<"string">} countryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -154,8 +179,10 @@ export namespace ingestJobListing {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} [minSalaryUsd]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [remoteCategory]
- * @param {ActionParam.PrimitiveType<"double">} [salaryMinUsd]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,8 +190,8 @@ export namespace ingestJobListing {
 export interface ingestJobListing extends ActionDefinition<ingestJobListing.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestJobListing';
-    description: 'Creates or upserts a job listing record from an upstream data-source feed payload.';
-    displayName: '求人登録';
+    description: 'Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp.';
+    displayName: 'Ingest Job Listing';
     modifiedEntities: {
       JobListing: {
         created: true;

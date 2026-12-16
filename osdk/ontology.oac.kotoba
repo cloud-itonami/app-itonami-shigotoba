@@ -6,63 +6,70 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shigotoba")
   (:iri-base "https://itonami.cloud/ns/shigotoba-job-marketplace#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :shigotoba-job-marketplace/JobListing
     (:extends [:kotoba/Resource])
-    (:implements [:shigotoba-job-marketplace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shigotoba-job-marketplace/entityId)
-    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/title :shigotoba-job-marketplace/companyName :shigotoba-job-marketplace/countryCode :shigotoba-job-marketplace/remoteCategory :shigotoba-job-marketplace/employmentType :shigotoba-job-marketplace/salaryMinUsd])
-    (:invariant "isActive must be true and sourceBoard must be one of {remotive, arbeitnow, remoteok} for a listing to appear in public search.")
-    (:meaning "Enforces that every JobListing must carry a valid sourceBoard and isActive flag before being surfaced in search results."))
+    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/title :shigotoba-job-marketplace/companyName :shigotoba-job-marketplace/countryCode :shigotoba-job-marketplace/remoteCategory :shigotoba-job-marketplace/employmentType :shigotoba-job-marketplace/minSalaryUsd])
+    (:invariant "A JobListing may only be created when its sourceFeed isActive is true and the feed's endpointUrl matches a known catalogue.")
+    (:meaning "Enforces that only listings from registered, active DataSourceFeeds may enter the JobListing objectType."))
 
   (class :shigotoba-job-marketplace/CandidateApplication
     (:extends [:kotoba/Resource])
-    (:implements [:shigotoba-job-marketplace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shigotoba-job-marketplace/entityId)
     (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/applicantName :shigotoba-job-marketplace/applicantEmail :shigotoba-job-marketplace/cvUrl :shigotoba-job-marketplace/applicationStatus :shigotoba-job-marketplace/submittedAt :shigotoba-job-marketplace/lastStatusChangeAt])
-    (:invariant "applicationStatus transitions must follow the order: submitted → screening → interview → offer | rejected; no backward transition is permitt")
-    (:meaning "Validates that CandidateApplication status transitions follow the defined state machine and never regress."))
-
-  (class :shigotoba-job-marketplace/SkillTaxonomy
-    (:extends [:kotoba/Resource])
-    (:implements [:shigotoba-job-marketplace/DomainGovernedArtifact])
-    (:primary-key :shigotoba-job-marketplace/entityId)
-    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/skillName :shigotoba-job-marketplace/skillCategory :shigotoba-job-marketplace/demandScore :shigotoba-job-marketplace/lastUpdated])
-    (:invariant "demandScore must be recalculated whenever the count of JobListing records referencing this skill changes by more than zero.")
-    (:meaning "Ensures that SkillTaxonomy demand scores are recalculated only when the underlying listing count changes."))
-
-  (class :shigotoba-job-marketplace/MarketInsight
-    (:extends [:kotoba/Resource])
-    (:implements [:shigotoba-job-marketplace/DomainGovernedArtifact])
-    (:primary-key :shigotoba-job-marketplace/entityId)
-    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/insightType :shigotoba-job-marketplace/geographicScope :shigotoba-job-marketplace/totalJobCount :shigotoba-job-marketplace/remoteRatio :shigotoba-job-marketplace/medianSalaryUsd :shigotoba-job-marketplace/generatedAt])
-    (:invariant "lastSuccessfulSync must be within 2× pollIntervalSeconds of the current time for isEnabled to remain true.")
-    (:meaning "Guarantees that no DataSourceFeed is considered healthy if its lastSuccessfulSync is stale beyond the poll interval."))
+    (:invariant "Status transitions must follow the directed graph: submitted → reviewing → interview → offered | rejected; any state may transition to withd")
+    (:meaning "Governs valid transitions of CandidateApplication.applicationStatus through the hiring pipeline."))
 
   (class :shigotoba-job-marketplace/DataSourceFeed
     (:extends [:kotoba/Resource])
-    (:implements [:shigotoba-job-marketplace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shigotoba-job-marketplace/entityId)
-    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/feedName :shigotoba-job-marketplace/endpointUrl :shigotoba-job-marketplace/pollIntervalSeconds :shigotoba-job-marketplace/lastSuccessfulSync :shigotoba-job-marketplace/isEnabled])
-    (:invariant "totalJobCount must be greater than zero for any MarketInsight whose geographicScope is not the global sentinel.")
-    (:meaning "Prevents MarketInsight records from referencing geographic scopes that have no active listings."))
+    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/feedName :shigotoba-job-marketplace/endpointUrl :shigotoba-job-marketplace/isActive :shigotoba-job-marketplace/lastSyncAt :shigotoba-job-marketplace/syncIntervalMinutes])
+    (:invariant "demandScore is recalculated only when a new MarketInsight snapshot is produced; stale scores are flagged by comparing against snapshotDate.")
+    (:meaning "Computes SkillTaxonomy.demandScore from the frequency of skill references across active JobListings."))
+
+  (class :shigotoba-job-marketplace/SkillTaxonomy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shigotoba-job-marketplace/entityId)
+    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/skillName :shigotoba-job-marketplace/skillCategory :shigotoba-job-marketplace/demandScore :shigotoba-job-marketplace/lastUpdatedAt])
+    (:invariant "Every ActionType execution must verify egressPermitted is true before any external API call or data export.")
+    (:meaning "Ensures that no ontology action emits data outside the governed boundary, consistent with ADR-2608130100."))
+
+  (class :shigotoba-job-marketplace/MarketInsight
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shigotoba-job-marketplace/entityId)
+    (:required [:shigotoba-job-marketplace/entityId :shigotoba-job-marketplace/snapshotDate :shigotoba-job-marketplace/totalListingCount :shigotoba-job-marketplace/remoteRatio :shigotoba-job-marketplace/topCountryCode :shigotoba-job-marketplace/topSkillName :shigotoba-job-marketplace/medianSalaryUsd])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An aggregated analytical snapshot of job-market metrics computed across all active listings."))
+
+  (relation :shigotoba-job-marketplace/listingHasApplication
+    (:from :shigotoba-job-marketplace/JobListing)
+    (:to :shigotoba-job-marketplace/CandidateApplication)
+    (:foreign-key :shigotoba-job-marketplace/entityId))
+
+  (relation :shigotoba-job-marketplace/feedSourceListing
+    (:from :shigotoba-job-marketplace/DataSourceFeed)
+    (:to :shigotoba-job-marketplace/JobListing)
+    (:foreign-key :shigotoba-job-marketplace/entityId))
 
   (relation :shigotoba-job-marketplace/listingRequiresSkill
     (:from :shigotoba-job-marketplace/JobListing)
     (:to :shigotoba-job-marketplace/SkillTaxonomy)
-    (:foreign-key :shigotoba-job-marketplace/entityId))
-
-  (relation :shigotoba-job-marketplace/applicationTargetsListing
-    (:from :shigotoba-job-marketplace/CandidateApplication)
-    (:to :shigotoba-job-marketplace/JobListing)
-    (:foreign-key :shigotoba-job-marketplace/entityId))
-
-  (relation :shigotoba-job-marketplace/feedProducesListing
-    (:from :shigotoba-job-marketplace/DataSourceFeed)
-    (:to :shigotoba-job-marketplace/JobListing)
     (:foreign-key :shigotoba-job-marketplace/entityId))
 
   (relation :shigotoba-job-marketplace/insightCoversListing
@@ -70,34 +77,46 @@
     (:to :shigotoba-job-marketplace/JobListing)
     (:foreign-key :shigotoba-job-marketplace/entityId))
 
+  (cross-relation :shigotoba-job-marketplace/shigotobaJobMarketplaceToRepositoryAnchor
+    (:from :shigotoba-job-marketplace/JobListing)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shigotoba-job-marketplace/repositoryAnchorId))
+
+  (cross-relation :shigotoba-job-marketplace/shigotobaJobMarketplaceToCanonicalParent
+    (:from :shigotoba-job-marketplace/JobListing)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shigotoba-job-marketplace/canonicalTargetId))
+
   (action :shigotoba-job-marketplace/ingest-job-listing
     (:target :shigotoba-job-marketplace/JobListing)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates or upserts a job listing record from an upstream data-source feed payload."))
+    (:meaning "Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp."))
 
   (action :shigotoba-job-marketplace/submit-application
     (:target :shigotoba-job-marketplace/CandidateApplication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a new candidate application against a specific job listing and sets initial status to submitted."))
+    (:meaning "Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL."))
 
   (action :shigotoba-job-marketplace/update-application-status
     (:target :shigotoba-job-marketplace/CandidateApplication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions an application's pipeline status and stamps the lastStatusChangeAt timestamp."))
-
-  (action :shigotoba-job-marketplace/recompute-market-insight
-    (:target :shigotoba-job-marketplace/MarketInsight)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Recalculates aggregate job-market metrics for a geographic scope and time window."))
+    (:meaning "Transitions an application to a new pipeline status (reviewing, interview, offered, rejected, or withdrawn) and stamps the lastStatusChangeAt timestamp."))
 
   (action :shigotoba-job-marketplace/toggle-data-source-feed
     (:target :shigotoba-job-marketplace/DataSourceFeed)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enables or disables a data-source feed to control upstream ingestion."))
+    (:meaning "Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source."))
+
+  (action :shigotoba-job-marketplace/recompute-market-insight
+    (:target :shigotoba-job-marketplace/MarketInsight)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot."))
 
 )

@@ -17,17 +17,20 @@ import type {
 
 export namespace MarketInsight {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
-    | 'geographicScope'
     | 'governanceStatus'
-    | 'insightType'
     | 'medianSalaryUsd'
+    | 'ontologyVerificationState'
     | 'remoteRatio'
-    | 'totalJobCount'
+    | 'repositoryAnchorId'
+    | 'snapshotDate'
+    | 'topCountryCode'
+    | 'topSkillName'
+    | 'totalListingCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +39,12 @@ export namespace MarketInsight {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,27 +72,9 @@ export namespace MarketInsight {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GeographicScope'
-     */
-    readonly geographicScope: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'InsightType'
-     */
-    readonly insightType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +84,45 @@ export namespace MarketInsight {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RemoteRatio'
      */
     readonly remoteRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalJobCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalJobCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotDate'
+     */
+    readonly snapshotDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopCountryCode'
+     */
+    readonly topCountryCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopSkillName'
+     */
+    readonly topSkillName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalListingCount'
+     */
+    readonly totalListingCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface MarketInsight extends $ObjectTypeDefinition {
     strictProps: MarketInsight.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MarketInsight';
-    description: 'An aggregated analytical snapshot of job-market metrics for a given time window and geographic scope.';
-    displayName: '市場インサイト';
+    description: 'An aggregated analytical snapshot of job-market metrics computed across all active listings.';
+    displayName: 'Market Insight';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +174,10 @@ export interface MarketInsight extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coveredListings: $ObjectMetadata.Link<JobListing, true>;
@@ -165,6 +186,12 @@ export interface MarketInsight extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,27 +219,9 @@ export interface MarketInsight extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GeographicScope'
-       */
-      geographicScope: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'InsightType'
-       */
-      insightType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +231,45 @@ export interface MarketInsight extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RemoteRatio'
        */
       remoteRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalJobCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalJobCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotDate'
+       */
+      snapshotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopCountryCode'
+       */
+      topCountryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopSkillName'
+       */
+      topSkillName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalListingCount'
+       */
+      totalListingCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
