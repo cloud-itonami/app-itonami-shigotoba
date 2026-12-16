@@ -2,8 +2,8 @@
   "actionTypes": {
     "ingest-job-listing": {
       "apiName": "ingest-job-listing",
-      "description": "Creates or upserts a job listing record from an upstream data-source feed payload.",
-      "displayName": "求人登録",
+      "description": "Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp.",
+      "displayName": "Ingest Job Listing",
       "operations": [
         {
           "objectTypeApiName": "JobListing",
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "companyName": {
           "dataType": {
             "type": "string"
@@ -127,6 +136,24 @@
             }
           }
         },
+        "minSalaryUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MinSalaryUsd",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "remoteCategory": {
           "dataType": {
             "type": "string"
@@ -136,12 +163,12 @@
           "required": false,
           "typeClasses": []
         },
-        "salaryMinUsd": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SalaryMinUsd",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,8 +205,8 @@
     },
     "recompute-market-insight": {
       "apiName": "recompute-market-insight",
-      "description": "Recalculates aggregate job-market metrics for a geographic scope and time window.",
-      "displayName": "市場インサイト再計算",
+      "description": "Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot.",
+      "displayName": "Recompute Market Insight",
       "operations": [
         {
           "objectTypeApiName": "MarketInsight",
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -241,24 +277,6 @@
             }
           }
         },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "geographicScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeographicScope",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -294,15 +312,6 @@
             }
           }
         },
-        "insightType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InsightType",
-          "required": true,
-          "typeClasses": []
-        },
         "medianSalaryUsd": {
           "dataType": {
             "type": "double"
@@ -312,21 +321,66 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "remoteRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "RemoteRatio",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "totalJobCount": {
+        "snapshotDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SnapshotDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "topCountryCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TopCountryCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "topSkillName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TopSkillName",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalListingCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalJobCount",
+          "displayName": "TotalListingCount",
           "required": true,
           "typeClasses": []
         },
@@ -354,8 +408,8 @@
     },
     "submit-application": {
       "apiName": "submit-application",
-      "description": "Records a new candidate application against a specific job listing and sets initial status to submitted.",
-      "displayName": "応募送信",
+      "description": "Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL.",
+      "displayName": "Submit Application",
       "operations": [
         {
           "objectTypeApiName": "CandidateApplication",
@@ -387,6 +441,15 @@
           },
           "description": "",
           "displayName": "ApplicationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -497,6 +560,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "submittedAt": {
           "dataType": {
             "type": "timestamp"
@@ -530,8 +611,8 @@
     },
     "toggle-data-source-feed": {
       "apiName": "toggle-data-source-feed",
-      "description": "Enables or disables a data-source feed to control upstream ingestion.",
-      "displayName": "フィード有効/無効切替",
+      "description": "Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source.",
+      "displayName": "Toggle Data Source Feed",
       "operations": [
         {
           "objectTypeApiName": "DataSourceFeed",
@@ -539,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -646,31 +736,49 @@
             }
           }
         },
-        "isEnabled": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnabled",
-          "required": false,
+          "displayName": "IsActive",
+          "required": true,
           "typeClasses": []
         },
-        "lastSuccessfulSync": {
+        "lastSyncAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSuccessfulSync",
+          "displayName": "LastSyncAt",
           "required": false,
           "typeClasses": []
         },
-        "pollIntervalSeconds": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncIntervalMinutes": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PollIntervalSeconds",
-          "required": true,
+          "displayName": "SyncIntervalMinutes",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,8 +805,8 @@
     },
     "update-application-status": {
       "apiName": "update-application-status",
-      "description": "Transitions an application's pipeline status and stamps the lastStatusChangeAt timestamp.",
-      "displayName": "応募ステータス更新",
+      "description": "Transitions an application to a new pipeline status (reviewing, interview, offered, rejected, or withdrawn) and stamps the lastStatusChangeAt timestamp.",
+      "displayName": "Update Application Status",
       "operations": [
         {
           "objectTypeApiName": "CandidateApplication",
@@ -730,6 +838,15 @@
           },
           "description": "",
           "displayName": "ApplicationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -840,6 +957,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "submittedAt": {
           "dataType": {
             "type": "timestamp"
@@ -874,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shigotoba under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CandidateApplication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,10 +1120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "applications",
-          "cardinality": "MANY",
-          "displayName": "applications",
-          "linkTypeRid": "ri.CandidateApplication.application-targets-listing.JobListing",
+          "apiName": "listing",
+          "cardinality": "ONE",
+          "displayName": "listing",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.JobListing.listing-has-application.CandidateApplication",
           "objectTypeApiName": "JobListing",
           "status": "ACTIVE"
         }
@@ -1005,8 +1133,8 @@
         "aliases": [],
         "apiName": "CandidateApplication",
         "datasources": [],
-        "description": "A job application submitted by a candidate, including CV reference and current pipeline status.",
-        "displayName": "応募",
+        "description": "An application submitted by a candidate against a specific job listing, tracking status through the hiring pipeline.",
+        "displayName": "Candidate Application",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1045,6 +1173,18 @@
             },
             "displayName": "ApplicationStatus",
             "rid": "ri.CandidateApplication.applicationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CandidateApplication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1135,6 +1275,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CandidateApplication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CandidateApplication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "submittedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1181,7 +1345,7 @@
     "DataSourceFeed": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1193,7 +1357,7 @@
           "apiName": "ingestedListings",
           "cardinality": "MANY",
           "displayName": "ingestedListings",
-          "linkTypeRid": "ri.DataSourceFeed.feed-produces-listing.JobListing",
+          "linkTypeRid": "ri.DataSourceFeed.feed-source-listing.JobListing",
           "objectTypeApiName": "JobListing",
           "status": "ACTIVE"
         }
@@ -1202,8 +1366,8 @@
         "aliases": [],
         "apiName": "DataSourceFeed",
         "datasources": [],
-        "description": "A configured upstream job-board API feed that periodically ingests new listings into the catalogue.",
-        "displayName": "データソースフィード",
+        "description": "A configured upstream catalogue feed (remotive, arbeitnow, remoteok) that periodically ingests job listings.",
+        "displayName": "Data Source Feed",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1212,6 +1376,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DataSourceFeed.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1296,36 +1472,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnabled",
-            "rid": "ri.DataSourceFeed.isEnabled",
+            "displayName": "IsActive",
+            "rid": "ri.DataSourceFeed.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSuccessfulSync": {
+          "lastSyncAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSuccessfulSync",
-            "rid": "ri.DataSourceFeed.lastSuccessfulSync",
+            "displayName": "LastSyncAt",
+            "rid": "ri.DataSourceFeed.lastSyncAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pollIntervalSeconds": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DataSourceFeed.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DataSourceFeed.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncIntervalMinutes": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PollIntervalSeconds",
-            "rid": "ri.DataSourceFeed.pollIntervalSeconds",
+            "displayName": "SyncIntervalMinutes",
+            "rid": "ri.DataSourceFeed.syncIntervalMinutes",
             "status": {
               "type": "active"
             },
@@ -1366,7 +1566,7 @@
     "JobListing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,19 +1575,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "skills",
+          "apiName": "applications",
           "cardinality": "MANY",
-          "displayName": "skills",
-          "linkTypeRid": "ri.JobListing.listing-requires-skill.SkillTaxonomy",
-          "objectTypeApiName": "SkillTaxonomy",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "targetListing",
-          "cardinality": "ONE",
-          "displayName": "targetListing",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CandidateApplication.application-targets-listing.JobListing",
+          "displayName": "applications",
+          "linkTypeRid": "ri.JobListing.listing-has-application.CandidateApplication",
           "objectTypeApiName": "CandidateApplication",
           "status": "ACTIVE"
         },
@@ -1396,17 +1587,43 @@
           "cardinality": "ONE",
           "displayName": "sourceFeed",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DataSourceFeed.feed-produces-listing.JobListing",
+          "linkTypeRid": "ri.DataSourceFeed.feed-source-listing.JobListing",
           "objectTypeApiName": "DataSourceFeed",
           "status": "ACTIVE"
         },
         {
-          "apiName": "analyzedByInsight",
+          "apiName": "requiredSkills",
+          "cardinality": "MANY",
+          "displayName": "requiredSkills",
+          "linkTypeRid": "ri.JobListing.listing-requires-skill.SkillTaxonomy",
+          "objectTypeApiName": "SkillTaxonomy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "insight",
           "cardinality": "ONE",
-          "displayName": "analyzedByInsight",
+          "displayName": "insight",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MarketInsight.insight-covers-listing.JobListing",
           "objectTypeApiName": "MarketInsight",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shigotoba-job-marketplace-to-repository-anchor.JobListing",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shigotoba-job-marketplace-to-canonical-parent.JobListing",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1414,8 +1631,8 @@
         "aliases": [],
         "apiName": "JobListing",
         "datasources": [],
-        "description": "A single job posting aggregated from a public job-board API such as remotive, arbeitnow, or remoteok.",
-        "displayName": "求人",
+        "description": "A single job posting ingested from a public catalogue API such as remotive, arbeitnow, or remoteok.",
+        "displayName": "Job Listing",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1424,6 +1641,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JobListing.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "companyName": {
             "dataType": {
               "type": "string"
@@ -1520,6 +1749,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "minSalaryUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MinSalaryUsd",
+            "rid": "ri.JobListing.minSalaryUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JobListing.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "remoteCategory": {
             "dataType": {
               "type": "string"
@@ -1532,12 +1785,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "salaryMinUsd": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SalaryMinUsd",
-            "rid": "ri.JobListing.salaryMinUsd",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JobListing.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1590,7 +1843,7 @@
     "MarketInsight": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1611,8 +1864,8 @@
         "aliases": [],
         "apiName": "MarketInsight",
         "datasources": [],
-        "description": "An aggregated analytical snapshot of job-market metrics for a given time window and geographic scope.",
-        "displayName": "市場インサイト",
+        "description": "An aggregated analytical snapshot of job-market metrics computed across all active listings.",
+        "displayName": "Market Insight",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1621,6 +1874,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketInsight.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1669,48 +1934,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.MarketInsight.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "geographicScope": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GeographicScope",
-            "rid": "ri.MarketInsight.geographicScope",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.MarketInsight.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "insightType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InsightType",
-            "rid": "ri.MarketInsight.insightType",
             "status": {
               "type": "active"
             },
@@ -1729,6 +1958,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketInsight.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "remoteRatio": {
             "dataType": {
               "type": "double"
@@ -1741,12 +1982,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalJobCount": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketInsight.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SnapshotDate",
+            "rid": "ri.MarketInsight.snapshotDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topCountryCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopCountryCode",
+            "rid": "ri.MarketInsight.topCountryCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topSkillName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopSkillName",
+            "rid": "ri.MarketInsight.topSkillName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalListingCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalJobCount",
-            "rid": "ri.MarketInsight.totalJobCount",
+            "displayName": "TotalListingCount",
+            "rid": "ri.MarketInsight.totalListingCount",
             "status": {
               "type": "active"
             },
@@ -1787,7 +2076,7 @@
     "SkillTaxonomy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1796,9 +2085,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencingListings",
+          "apiName": "listing",
           "cardinality": "ONE",
-          "displayName": "referencingListings",
+          "displayName": "listing",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.JobListing.listing-requires-skill.SkillTaxonomy",
           "objectTypeApiName": "JobListing",
@@ -1809,8 +2098,8 @@
         "aliases": [],
         "apiName": "SkillTaxonomy",
         "datasources": [],
-        "description": "A normalized skill entry used to tag and cross-reference job listings and candidate profiles.",
-        "displayName": "スキル分類",
+        "description": "A canonical skill entry used to classify and filter job listings by required competencies.",
+        "displayName": "Skill Taxonomy",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1819,6 +2108,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SkillTaxonomy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1891,12 +2192,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastUpdatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.SkillTaxonomy.lastUpdated",
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.SkillTaxonomy.lastUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SkillTaxonomy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SkillTaxonomy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1957,54 +2282,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shigotobaJobMarketplaceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shigotobaJobMarketplaceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shigotoba-job-marketplace-to-repository-anchor.JobListing",
+          "objectTypeApiName": "JobListing",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shigotobaJobMarketplaceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shigotobaJobMarketplaceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shigotoba-job-marketplace-to-canonical-parent.JobListing",
+          "objectTypeApiName": "JobListing",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShigotoba",
-    "description": "Ontology for a global job-search platform that aggregates listings from public APIs, tracks candidate applications, and surfaces market insights across countries, skills, and remote-work modalities.",
+    "description": "Ontology for a global job-search platform that ingests listings from public APIs, tracks candidate applications, and derives market insights across countries, skills, and remote-work trends.",
     "displayName": "Shigotoba Job Marketplace Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shigotoba-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

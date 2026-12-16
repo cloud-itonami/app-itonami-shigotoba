@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-shigotoba
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.shigotobajobmarketplace.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-shigotoba")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 502)
+    (:md/sha256 "af99c6058886a03e4d9d3017d84477e05ba8444ee8d1f8ad5568163393a723ec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2764)
+    (:md/sha256 "2f7ba3cc1a7dd9b8605a601ac7a38dcc4acf1d35a134d6e3344bd84f9f4368e3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 362)
+    (:md/sha256 "466295f1c8c8a62759d9c2fac8f3dd9e56e4aeca6ea4f06a2ba3c9b8d69a8428"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/shigotoba-jobs-component/DATA_SOURCES.md")
+    (:md/role :doc)
+    (:md/bytes 2968)
+    (:md/sha256 "f3ffd1c34df09a48fe2ef8eef7ecfb9fe517f561e49bf00dd8547d18ab806d42"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "appview/shigotoba-jobs-component/README.md")
+    (:md/role :readme)
+    (:md/bytes 1347)
+    (:md/sha256 "fc39cc0a61cd937f85c829073e38bb1bd3562570cee098afe87a9d6c45966a07"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 8542)
+    (:md/sha256 "4b3c236b4885b3493ac8b837922f53b997b75271d4d11c7e1817fce20c9a7cc9"))
+
+)

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recomputeMarketInsight {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,26 +41,8 @@ export namespace recomputeMarketInsight {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    geographicScope: {
-      displayName: 'GeographicScope';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    insightType: {
-      displayName: 'InsightType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,14 +53,44 @@ export namespace recomputeMarketInsight {
       nullable: true;
       type: 'double';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     remoteRatio: {
       displayName: 'RemoteRatio';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    totalJobCount: {
-      displayName: 'TotalJobCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapshotDate: {
+      displayName: 'SnapshotDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    topCountryCode: {
+      displayName: 'TopCountryCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    topSkillName: {
+      displayName: 'TopSkillName';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalListingCount: {
+      displayName: 'TotalListingCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -92,9 +110,11 @@ export namespace recomputeMarketInsight {
   };
 
   /**
-   * Recalculates aggregate job-market metrics for a geographic scope and time window.
+   * Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +123,23 @@ export namespace recomputeMarketInsight {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly geographicScope: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly insightType: ActionParam.PrimitiveType<'string'>;
 
     readonly medianSalaryUsd?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly remoteRatio?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalJobCount: ActionParam.PrimitiveType<'integer'>;
+    readonly remoteRatio: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly snapshotDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly topCountryCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly topSkillName?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalListingCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace recomputeMarketInsight {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates aggregate job-market metrics for a geographic scope and time window.
+     * Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recomputeMarketInsight.Params,
@@ -140,31 +164,34 @@ export namespace recomputeMarketInsight {
 }
 
 /**
- * Recalculates aggregate job-market metrics for a geographic scope and time window.
+ * Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
- * @param {ActionParam.PrimitiveType<"string">} geographicScope
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} insightType
  * @param {ActionParam.PrimitiveType<"double">} [medianSalaryUsd]
- * @param {ActionParam.PrimitiveType<"double">} [remoteRatio]
- * @param {ActionParam.PrimitiveType<"integer">} totalJobCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} remoteRatio
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} snapshotDate
+ * @param {ActionParam.PrimitiveType<"string">} [topCountryCode]
+ * @param {ActionParam.PrimitiveType<"string">} [topSkillName]
+ * @param {ActionParam.PrimitiveType<"integer">} totalListingCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recomputeMarketInsight extends ActionDefinition<recomputeMarketInsight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recomputeMarketInsight';
-    description: 'Recalculates aggregate job-market metrics for a geographic scope and time window.';
-    displayName: '市場インサイト再計算';
+    description: 'Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot.';
+    displayName: 'Recompute Market Insight';
     modifiedEntities: {
       MarketInsight: {
         created: true;

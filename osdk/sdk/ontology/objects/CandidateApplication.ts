@@ -20,6 +20,7 @@ export namespace CandidateApplication {
     | 'applicantEmail'
     | 'applicantName'
     | 'applicationStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cvUrl'
     | 'egressPermitted'
@@ -27,12 +28,14 @@ export namespace CandidateApplication {
     | 'executionMode'
     | 'governanceStatus'
     | 'lastStatusChangeAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applications: JobListing.ObjectSet;
+    readonly listing: $SingleLinkAccessor<JobListing>;
   }
 
   export interface Props {
@@ -54,6 +57,12 @@ export namespace CandidateApplication {
      *   display name: 'ApplicationStatus'
      */
     readonly applicationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +105,18 @@ export namespace CandidateApplication {
      *   display name: 'LastStatusChangeAt'
      */
     readonly lastStatusChangeAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface CandidateApplication extends $ObjectTypeDefinition {
     strictProps: CandidateApplication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CandidateApplication';
-    description: 'A job application submitted by a candidate, including CV reference and current pipeline status.';
-    displayName: '応募';
+    description: 'An application submitted by a candidate against a specific job listing, tracking status through the hiring pipeline.';
+    displayName: 'Candidate Application';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +174,13 @@ export interface CandidateApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applications: $ObjectMetadata.Link<JobListing, true>;
+      listing: $ObjectMetadata.Link<JobListing, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -183,6 +204,12 @@ export interface CandidateApplication extends $ObjectTypeDefinition {
        *   display name: 'ApplicationStatus'
        */
       applicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +252,18 @@ export interface CandidateApplication extends $ObjectTypeDefinition {
        *   display name: 'LastStatusChangeAt'
        */
       lastStatusChangeAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,23 +17,32 @@ import type {
 
 export namespace SkillTaxonomy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'demandScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
+    | 'lastUpdatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'skillCategory'
     | 'skillName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencingListings: $SingleLinkAccessor<JobListing>;
+    readonly listing: $SingleLinkAccessor<JobListing>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +82,21 @@ export namespace SkillTaxonomy {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastUpdatedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface SkillTaxonomy extends $ObjectTypeDefinition {
     strictProps: SkillTaxonomy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SkillTaxonomy';
-    description: 'A normalized skill entry used to tag and cross-reference job listings and candidate profiles.';
-    displayName: 'スキル分類';
+    description: 'A canonical skill entry used to classify and filter job listings by required competencies.';
+    displayName: 'Skill Taxonomy';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface SkillTaxonomy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingListings: $ObjectMetadata.Link<JobListing, false>;
+      listing: $ObjectMetadata.Link<JobListing, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +217,21 @@ export interface SkillTaxonomy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastUpdatedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

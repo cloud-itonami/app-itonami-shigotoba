@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shigotoba under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objJobListing = defineObject({
   apiName: "JobListing",
-  displayName: "求人",
-  pluralDisplayName: "求人s",
-  description: "A single job posting aggregated from a public job-board API such as remotive, arbeitnow, or remoteok.",
+  displayName: "Job Listing",
+  pluralDisplayName: "Job Listings",
+  description: "A single job posting ingested from a public catalogue API such as remotive, arbeitnow, or remoteok.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,11 +139,14 @@ export const objJobListing = defineObject({
     countryCode: str(),
     remoteCategory: str(),
     employmentType: str(),
-    salaryMinUsd: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    minSalaryUsd: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,9 +154,9 @@ export const objJobListing = defineObject({
 
 export const objCandidateApplication = defineObject({
   apiName: "CandidateApplication",
-  displayName: "応募",
-  pluralDisplayName: "応募s",
-  description: "A job application submitted by a candidate, including CV reference and current pipeline status.",
+  displayName: "Candidate Application",
+  pluralDisplayName: "Candidate Applications",
+  description: "An application submitted by a candidate against a specific job listing, tracking status through the hiring pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -121,10 +168,40 @@ export const objCandidateApplication = defineObject({
     applicationStatus: str(),
     submittedAt: ts(),
     lastStatusChangeAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDataSourceFeed = defineObject({
+  apiName: "DataSourceFeed",
+  displayName: "Data Source Feed",
+  pluralDisplayName: "Data Source Feeds",
+  description: "A configured upstream catalogue feed (remotive, arbeitnow, remoteok) that periodically ingests job listings.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    feedName: str(),
+    endpointUrl: str(),
+    isActive: bool(),
+    lastSyncAt: ts(),
+    syncIntervalMinutes: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,9 +209,9 @@ export const objCandidateApplication = defineObject({
 
 export const objSkillTaxonomy = defineObject({
   apiName: "SkillTaxonomy",
-  displayName: "スキル分類",
-  pluralDisplayName: "スキル分類s",
-  description: "A normalized skill entry used to tag and cross-reference job listings and candidate profiles.",
+  displayName: "Skill Taxonomy",
+  pluralDisplayName: "Skill Taxonomys",
+  description: "A canonical skill entry used to classify and filter job listings by required competencies.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -143,11 +220,14 @@ export const objSkillTaxonomy = defineObject({
     skillName: str(),
     skillCategory: str(),
     demandScore: dbl(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastUpdatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,80 +235,36 @@ export const objSkillTaxonomy = defineObject({
 
 export const objMarketInsight = defineObject({
   apiName: "MarketInsight",
-  displayName: "市場インサイト",
-  pluralDisplayName: "市場インサイトs",
-  description: "An aggregated analytical snapshot of job-market metrics for a given time window and geographic scope.",
+  displayName: "Market Insight",
+  pluralDisplayName: "Market Insights",
+  description: "An aggregated analytical snapshot of job-market metrics computed across all active listings.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    insightType: str(),
-    geographicScope: str(),
-    totalJobCount: int(),
+    snapshotDate: ts(),
+    totalListingCount: int(),
     remoteRatio: dbl(),
+    topCountryCode: str(),
+    topSkillName: str(),
     medianSalaryUsd: dbl(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDataSourceFeed = defineObject({
-  apiName: "DataSourceFeed",
-  displayName: "データソースフィード",
-  pluralDisplayName: "データソースフィードs",
-  description: "A configured upstream job-board API feed that periodically ingests new listings into the catalogue.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    feedName: str(),
-    endpointUrl: str(),
-    pollIntervalSeconds: int(),
-    lastSuccessfulSync: ts(),
-    isEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkListingRequiresSkill = defineLink({
-  apiName: "listingRequiresSkill",
+export const linkListingHasApplication = defineLink({
+  apiName: "listingHasApplication",
   one: {
     object: objJobListing,
-    metadata: {
-      apiName: "skills",
-      displayName: "skills",
-      pluralDisplayName: "skills",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSkillTaxonomy,
-    metadata: {
-      apiName: "referencingListings",
-      displayName: "referencingListings",
-      pluralDisplayName: "referencingListings",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkApplicationTargetsListing = defineLink({
-  apiName: "applicationTargetsListing",
-  one: {
-    object: objCandidateApplication,
     metadata: {
       apiName: "applications",
       displayName: "applications",
@@ -237,19 +273,19 @@ export const linkApplicationTargetsListing = defineLink({
     },
   },
   toMany: {
-    object: objJobListing,
+    object: objCandidateApplication,
     metadata: {
-      apiName: "targetListing",
-      displayName: "targetListing",
-      pluralDisplayName: "targetListing",
+      apiName: "listing",
+      displayName: "listing",
+      pluralDisplayName: "listing",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFeedProducesListing = defineLink({
-  apiName: "feedProducesListing",
+export const linkFeedSourceListing = defineLink({
+  apiName: "feedSourceListing",
   one: {
     object: objDataSourceFeed,
     metadata: {
@@ -271,6 +307,29 @@ export const linkFeedProducesListing = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkListingRequiresSkill = defineLink({
+  apiName: "listingRequiresSkill",
+  one: {
+    object: objJobListing,
+    metadata: {
+      apiName: "requiredSkills",
+      displayName: "requiredSkills",
+      pluralDisplayName: "requiredSkills",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSkillTaxonomy,
+    metadata: {
+      apiName: "listing",
+      displayName: "listing",
+      pluralDisplayName: "listing",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
 export const linkInsightCoversListing = defineLink({
   apiName: "insightCoversListing",
   one: {
@@ -285,20 +344,66 @@ export const linkInsightCoversListing = defineLink({
   toMany: {
     object: objJobListing,
     metadata: {
-      apiName: "analyzedByInsight",
-      displayName: "analyzedByInsight",
-      pluralDisplayName: "analyzedByInsight",
+      apiName: "insight",
+      displayName: "insight",
+      pluralDisplayName: "insight",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shigotobaJobMarketplaceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "shigotobaJobMarketplaceGovernedRecords",
+      displayName: "shigotobaJobMarketplaceGovernedRecords",
+      pluralDisplayName: "shigotobaJobMarketplaceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJobListing,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shigotobaJobMarketplaceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shigotobaJobMarketplaceDomainItems",
+      displayName: "shigotobaJobMarketplaceDomainItems",
+      pluralDisplayName: "shigotobaJobMarketplaceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJobListing,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIngestJobListing = defineCreateObjectAction({
   objectType: objJobListing,
   apiName: "ingest-job-listing",
-  displayName: "求人登録",
-  description: "Creates or upserts a job listing record from an upstream data-source feed payload.",
+  displayName: "Ingest Job Listing",
+  description: "Creates or upserts a job listing record from an upstream catalogue feed, validating required fields and setting the ingestedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -316,8 +421,8 @@ export const actionIngestJobListing = defineCreateObjectAction({
 export const actionSubmitApplication = defineCreateObjectAction({
   objectType: objCandidateApplication,
   apiName: "submit-application",
-  displayName: "応募送信",
-  description: "Records a new candidate application against a specific job listing and sets initial status to submitted.",
+  displayName: "Submit Application",
+  description: "Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -335,8 +440,8 @@ export const actionSubmitApplication = defineCreateObjectAction({
 export const actionUpdateApplicationStatus = defineCreateObjectAction({
   objectType: objCandidateApplication,
   apiName: "update-application-status",
-  displayName: "応募ステータス更新",
-  description: "Transitions an application's pipeline status and stamps the lastStatusChangeAt timestamp.",
+  displayName: "Update Application Status",
+  description: "Transitions an application to a new pipeline status (reviewing, interview, offered, rejected, or withdrawn) and stamps the lastStatusChangeAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -351,17 +456,17 @@ export const actionUpdateApplicationStatus = defineCreateObjectAction({
   },
 });
 
-export const actionRecomputeMarketInsight = defineCreateObjectAction({
-  objectType: objMarketInsight,
-  apiName: "recompute-market-insight",
-  displayName: "市場インサイト再計算",
-  description: "Recalculates aggregate job-market metrics for a geographic scope and time window.",
+export const actionToggleDataSourceFeed = defineCreateObjectAction({
+  objectType: objDataSourceFeed,
+  apiName: "toggle-data-source-feed",
+  displayName: "Toggle Data Source Feed",
+  description: "Enables or disables a catalogue feed, controlling whether periodic ingestion continues for that source.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    insightType: reqStr(),
-    geographicScope: reqStr(),
-    totalJobCount: reqInt(),
+    feedName: reqStr(),
+    endpointUrl: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -370,17 +475,17 @@ export const actionRecomputeMarketInsight = defineCreateObjectAction({
   },
 });
 
-export const actionToggleDataSourceFeed = defineCreateObjectAction({
-  objectType: objDataSourceFeed,
-  apiName: "toggle-data-source-feed",
-  displayName: "フィード有効/無効切替",
-  description: "Enables or disables a data-source feed to control upstream ingestion.",
+export const actionRecomputeMarketInsight = defineCreateObjectAction({
+  objectType: objMarketInsight,
+  apiName: "recompute-market-insight",
+  displayName: "Recompute Market Insight",
+  description: "Recalculates aggregate market metrics (listing counts, remote ratio, top skills, median salary) across all active listings and writes a new snapshot.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    feedName: reqStr(),
-    endpointUrl: reqStr(),
-    pollIntervalSeconds: reqInt(),
+    snapshotDate: reqTs(),
+    totalListingCount: reqInt(),
+    remoteRatio: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

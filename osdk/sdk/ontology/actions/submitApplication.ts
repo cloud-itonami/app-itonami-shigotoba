@@ -29,6 +29,12 @@ export namespace submitApplication {
       nullable: true;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -71,6 +77,18 @@ export namespace submitApplication {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
@@ -92,7 +110,7 @@ export namespace submitApplication {
   };
 
   /**
-   * Records a new candidate application against a specific job listing and sets initial status to submitted.
+   * Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL.
    */
   export interface Params {
     readonly applicantEmail: ActionParam.PrimitiveType<'string'>;
@@ -100,6 +118,8 @@ export namespace submitApplication {
     readonly applicantName: ActionParam.PrimitiveType<'string'>;
 
     readonly applicationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,6 +135,10 @@ export namespace submitApplication {
 
     readonly lastStatusChangeAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -125,7 +149,7 @@ export namespace submitApplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new candidate application against a specific job listing and sets initial status to submitted.
+     * Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitApplication.Params,
@@ -140,7 +164,7 @@ export namespace submitApplication {
 }
 
 /**
- * Records a new candidate application against a specific job listing and sets initial status to submitted.
+ * Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -149,6 +173,7 @@ export namespace submitApplication {
  * @param {ActionParam.PrimitiveType<"string">} applicantEmail
  * @param {ActionParam.PrimitiveType<"string">} applicantName
  * @param {ActionParam.PrimitiveType<"string">} [applicationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cvUrl
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -156,6 +181,8 @@ export namespace submitApplication {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastStatusChangeAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,8 +190,8 @@ export namespace submitApplication {
 export interface submitApplication extends ActionDefinition<submitApplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitApplication';
-    description: 'Records a new candidate application against a specific job listing and sets initial status to submitted.';
-    displayName: '応募送信';
+    description: "Records a new candidate application against a job listing, setting the initial status to 'submitted' and capturing the CV URL.";
+    displayName: 'Submit Application';
     modifiedEntities: {
       CandidateApplication: {
         created: true;
